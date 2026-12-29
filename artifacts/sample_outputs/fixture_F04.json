@@ -1,0 +1,126 @@
+{
+  "case_id": "fixture_F04",
+  "status": "schema_valid",
+  "question": "What is the invoice number? If it is missing, state that clearly instead of guessing.",
+  "extraction": {
+    "document_type": "invoice",
+    "merchant_name": "Clearview Demo Services",
+    "document_date": "2026-12-07",
+    "invoice_number": null,
+    "receipt_number": null,
+    "currency": "GBP",
+    "net_total": "225.00",
+    "tax_total": "45.00",
+    "discount_total": null,
+    "fee_total": null,
+    "rounding_adjustment": null,
+    "grand_total": "270.00",
+    "tax_included": false,
+    "line_items": [
+      {
+        "description": "Equipment servicing",
+        "quantity": "2",
+        "unit_price": "90.00",
+        "amount": "180.00"
+      },
+      {
+        "description": "Inspection service",
+        "quantity": "1",
+        "unit_price": "45.00",
+        "amount": "45.00"
+      }
+    ],
+    "answer": "The invoice number is missing. Under the 'Invoice number' heading, the document displays the placeholder text 'Not provided'.",
+    "answer_status": "unanswerable",
+    "answer_evidence": [
+      "Invoice number",
+      "Not provided"
+    ],
+    "uncertainties": [
+      {
+        "field": "invoice_number",
+        "reason": "missing",
+        "detail": "The invoice displays the placeholder text 'Not provided' instead of an actual invoice number."
+      }
+    ]
+  },
+  "metadata": {
+    "timestamp": "2026-12-29T14:20:01.290392+00:00",
+    "model": "gemini-helium",
+    "prompt_version": "billlens-extraction-v2",
+    "prompt_sha256": "3b2e101d0d8509970322b1d669179d2a0aa78fba2ac8347c31bb5701ff3a22ee",
+    "schema_sha256": "2ac7b1dedc2a6af4bffe1bca20ac362c28a351b629f4082748513519af978b9f",
+    "source_sha256": "aa2314afe90a066f30746c3acce16cbebd2f3247d90ce2b9dcedb4c532643ddc",
+    "processed_sha256": "aa2314afe90a066f30746c3acce16cbebd2f3247d90ce2b9dcedb4c532643ddc",
+    "image_width": 1200,
+    "image_height": 1600,
+    "image_encoding": "png_lossless",
+    "mime_type": "image/png",
+    "processed_size_bytes": 71450,
+    "attempts": 1,
+    "duration_seconds": 9.572,
+    "schema_validation": "passed"
+  },
+  "validation": {
+    "status": "review_required",
+    "requires_review": true,
+    "checks": [
+      {
+        "check_id": "line_items[0].amount",
+        "status": "pass",
+        "observed": "180.00",
+        "calculated": "180.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items[1].amount",
+        "status": "pass",
+        "observed": "45.00",
+        "calculated": "45.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items_sum",
+        "status": "pass",
+        "observed": "225.00",
+        "calculated": "225.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "grand_total",
+        "status": "pass",
+        "observed": "270.00",
+        "calculated": "270.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      }
+    ],
+    "issues": [
+      {
+        "code": "MISSING_FIELD",
+        "field": "invoice_number",
+        "severity": "warning",
+        "message": "Important field is unavailable: invoice_number."
+      },
+      {
+        "code": "MODEL_UNCERTAINTY",
+        "field": "invoice_number",
+        "severity": "warning",
+        "message": "missing: The invoice displays the placeholder text 'Not provided' instead of an actual invoice number."
+      },
+      {
+        "code": "ANSWER_INCOMPLETE",
+        "field": "answer",
+        "severity": "warning",
+        "message": "The document question was not fully answerable."
+      }
+    ],
+    "tolerance": "0.01",
+    "passed_checks": 4,
+    "failed_checks": 0,
+    "skipped_checks": 0
+  }
+}

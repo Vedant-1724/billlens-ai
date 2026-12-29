@@ -1,0 +1,131 @@
+{
+  "case_id": "invoice_synth_0451",
+  "status": "schema_valid",
+  "question": "What are the merchant name, invoice number, currency and final payable amount?",
+  "extraction": {
+    "document_type": "invoice",
+    "merchant_name": "Stellar Consulting Group",
+    "document_date": "15/09/2023",
+    "invoice_number": "INV/2023/00987",
+    "receipt_number": null,
+    "currency": "EUR",
+    "net_total": "4400.00",
+    "tax_total": "943.00",
+    "discount_total": null,
+    "fee_total": null,
+    "rounding_adjustment": null,
+    "grand_total": "5343.00",
+    "tax_included": false,
+    "line_items": [
+      {
+        "description": "Business Strategy Consultation",
+        "quantity": "10.00",
+        "unit_price": "150.00",
+        "amount": "1500.00"
+      },
+      {
+        "description": "Market Research Report",
+        "quantity": "1.00",
+        "unit_price": "2000.00",
+        "amount": "2000.00"
+      },
+      {
+        "description": "Data Analysis Support",
+        "quantity": "5.00",
+        "unit_price": "120.00",
+        "amount": "600.00"
+      },
+      {
+        "description": "Travel Expenses",
+        "quantity": "1.00",
+        "unit_price": "300.00",
+        "amount": "300.00"
+      }
+    ],
+    "answer": "The merchant name is Stellar Consulting Group, the invoice number is INV/2023/00987, the currency is EUR, and the final payable amount is 5343.00.",
+    "answer_status": "answered",
+    "answer_evidence": [
+      "Stellar Consulting Group",
+      "Invoice Number INV/2023/00987",
+      "EUR SALES INVOICE",
+      "EUR TOTAL 5343.00"
+    ],
+    "uncertainties": []
+  },
+  "metadata": {
+    "timestamp": "2026-12-28T15:28:48.530926+00:00",
+    "model": "gemini-helium",
+    "prompt_version": "billlens-extraction-v2",
+    "prompt_sha256": "5966b7da19466a4ea8408bf45c618b8b9e80b08e7512983b5e09776bfed44e77",
+    "schema_sha256": "2ac7b1dedc2a6af4bffe1bca20ac362c28a351b629f4082748513519af978b9f",
+    "source_sha256": "3a4a7b7b23b7b0c60bffb37ce152b348480e6c89daaefa4bdf0739b9a4104d64",
+    "processed_sha256": "cd34c3c0c9b58e76b067c7efb9bbb7d2b38b30748255cc8ef882b8c7a4a6367c",
+    "image_width": 1241,
+    "image_height": 1754,
+    "image_encoding": "png_lossless",
+    "mime_type": "image/png",
+    "processed_size_bytes": 291786,
+    "attempts": 1,
+    "duration_seconds": 9.522,
+    "schema_validation": "passed"
+  },
+  "validation": {
+    "status": "checks_passed",
+    "requires_review": false,
+    "checks": [
+      {
+        "check_id": "line_items[0].amount",
+        "status": "pass",
+        "observed": "1500.00",
+        "calculated": "1500.0000",
+        "difference": "0.0000",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items[1].amount",
+        "status": "pass",
+        "observed": "2000.00",
+        "calculated": "2000.0000",
+        "difference": "0.0000",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items[2].amount",
+        "status": "pass",
+        "observed": "600.00",
+        "calculated": "600.0000",
+        "difference": "0.0000",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items[3].amount",
+        "status": "pass",
+        "observed": "300.00",
+        "calculated": "300.0000",
+        "difference": "0.0000",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items_sum",
+        "status": "pass",
+        "observed": "4400.00",
+        "calculated": "4400.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "grand_total",
+        "status": "pass",
+        "observed": "5343.00",
+        "calculated": "5343.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      }
+    ],
+    "issues": [],
+    "tolerance": "0.01",
+    "passed_checks": 6,
+    "failed_checks": 0,
+    "skipped_checks": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "case_id": "invoice_synth_0451",
+      "label": "Consulting invoice (EUR)",
+      "synthetic": true,
+      "source_dataset": "alamgirqazi/invoice-ocr-synthetic",
+      "source_record_id": "synth_0280_e279d2df.png",
+      "source_split": "train",
+      "license": "CC-BY-4.0",
+      "image_path": "data/samples/invoice_synth_0451.jpg",
+      "sha256": "3a4a7b7b23b7b0c60bffb37ce152b348480e6c89daaefa4bdf0739b9a4104d64",
+      "response_path": "artifacts/sample_outputs/invoice_synth_0451.json",
+      "response_sha256": "eba12f915daf8abeffd617aec69eaaf061b64a54efd0915f62159db85b8a7579"
+    },
+    {
+      "case_id": "invoice_synth_0800",
+      "label": "Technology invoice (GBP)",
+      "synthetic": true,
+      "source_dataset": "alamgirqazi/invoice-ocr-synthetic",
+      "source_record_id": "synth_0654_9626edaa.png",
+      "source_split": "train",
+      "license": "CC-BY-4.0",
+      "image_path": "data/samples/invoice_synth_0800.jpg",
+      "sha256": "c67e1c9610aed44936edd98250f4f89b93b032a32e7ec444b03ce0049ff3c5b8",
+      "response_path": "artifacts/sample_outputs/invoice_synth_0800.json",
+      "response_sha256": "6458c297214872de4fdb244f12b91a9b8a408991edd6245119e859ff5ce21a08"
+    },
+    {
+      "case_id": "fixture_F01",
+      "label": "Office supplies invoice (INR)",
+      "synthetic": true,
+      "source_dataset": "BillLens original fixtures",
+      "source_record_id": "fixture_F01",
+      "source_split": "local_fixture",
+      "license": "Project-authored synthetic fixture",
+      "image_path": "data/samples/fixture_F01.png",
+      "sha256": "efdaf26027ffc0ae8294ddd1053cc5b534728335975138d1c05258d3fc299b7e",
+      "response_path": "artifacts/sample_outputs/fixture_F01.json",
+      "response_sha256": "285ca0f2a3c70ce4cc18b6f292fdf621cff4260f7e812444b8b7e3eccee6d391"
+    },
+    {
+      "case_id": "fixture_F03",
+      "label": "Invoice with inconsistent total (EUR)",
+      "synthetic": true,
+      "source_dataset": "BillLens original fixtures",
+      "source_record_id": "fixture_F03",
+      "source_split": "local_fixture",
+      "license": "Project-authored synthetic fixture",
+      "image_path": "data/samples/fixture_F03.png",
+      "sha256": "ea113142c0591bee8310b0dea7dae458a4aea67f81d398fe2a1a1f59bf151824",
+      "response_path": "artifacts/sample_outputs/fixture_F03.json",
+      "response_sha256": "a7cd72e68f4a1d7affae83abfdc1317eed87ee407bc3ac6cfdcd89c051e01914"
+    },
+    {
+      "case_id": "fixture_F04",
+      "label": "Invoice with missing number (GBP)",
+      "synthetic": true,
+      "source_dataset": "BillLens original fixtures",
+      "source_record_id": "fixture_F04",
+      "source_split": "local_fixture",
+      "license": "Project-authored synthetic fixture",
+      "image_path": "data/samples/fixture_F04.png",
+      "sha256": "aa2314afe90a066f30746c3acce16cbebd2f3247d90ce2b9dcedb4c532643ddc",
+      "response_path": "artifacts/sample_outputs/fixture_F04.json",
+      "response_sha256": "52d376379c0b8e56853a283c7ff902ef5a83d8b048480a9f584318cd57691ca3"
+    },
+    {
+      "case_id": "fixture_F06",
+      "label": "Unsupported document - study timetable",
+      "synthetic": true,
+      "source_dataset": "BillLens original fixtures",
+      "source_record_id": "fixture_F06",
+      "source_split": "local_fixture",
+      "license": "Project-authored synthetic fixture",
+      "image_path": "data/samples/fixture_F06.png",
+      "sha256": "0eb21eeaf9ab5eae12483057d71701bf4ef7649e729d8a728cb26d0775156e19",
+      "response_path": "artifacts/sample_outputs/fixture_F06.json",
+      "response_sha256": "00e6f40b781307b126cb7dd9b0a26f433625a27e81114480a1437016e8047d75"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "case_id": "fixture_F01",
+  "status": "schema_valid",
+  "question": "What is the merchant name, invoice number and total payable amount?",
+  "extraction": {
+    "document_type": "invoice",
+    "merchant_name": "Northstar Demo Supplies",
+    "document_date": "2026-12-01",
+    "invoice_number": "DEMO-INV-001",
+    "receipt_number": null,
+    "currency": "INR",
+    "net_total": "2400.00",
+    "tax_total": "432.00",
+    "discount_total": null,
+    "fee_total": null,
+    "rounding_adjustment": null,
+    "grand_total": "2832.00",
+    "tax_included": false,
+    "line_items": [
+      {
+        "description": "Office stationery kits",
+        "quantity": "2",
+        "unit_price": "800.00",
+        "amount": "1600.00"
+      },
+      {
+        "description": "Document folders",
+        "quantity": "3",
+        "unit_price": "150.00",
+        "amount": "450.00"
+      },
+      {
+        "description": "Delivery service",
+        "quantity": "1",
+        "unit_price": "350.00",
+        "amount": "350.00"
+      }
+    ],
+    "answer": "The merchant name is Northstar Demo Supplies, the invoice number is DEMO-INV-001, and the total payable amount is 2832.00 INR.",
+    "answer_status": "answered",
+    "answer_evidence": [
+      "Northstar Demo Supplies",
+      "Invoice number DEMO-INV-001",
+      "Currency: INR",
+      "GRAND TOTAL 2832.00"
+    ],
+    "uncertainties": []
+  },
+  "metadata": {
+    "timestamp": "2026-12-29T14:18:00.653588+00:00",
+    "model": "gemini-helium",
+    "prompt_version": "billlens-extraction-v2",
+    "prompt_sha256": "717ab856025d326f7668ea7c6d1dbb431af4d5e43c6b26545e2e35d8278b2a9b",
+    "schema_sha256": "2ac7b1dedc2a6af4bffe1bca20ac362c28a351b629f4082748513519af978b9f",
+    "source_sha256": "efdaf26027ffc0ae8294ddd1053cc5b534728335975138d1c05258d3fc299b7e",
+    "processed_sha256": "efdaf26027ffc0ae8294ddd1053cc5b534728335975138d1c05258d3fc299b7e",
+    "image_width": 1200,
+    "image_height": 1600,
+    "image_encoding": "png_lossless",
+    "mime_type": "image/png",
+    "processed_size_bytes": 76495,
+    "attempts": 1,
+    "duration_seconds": 65.951,
+    "schema_validation": "passed"
+  },
+  "validation": {
+    "status": "checks_passed",
+    "requires_review": false,
+    "checks": [
+      {
+        "check_id": "line_items[0].amount",
+        "status": "pass",
+        "observed": "1600.00",
+        "calculated": "1600.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items[1].amount",
+        "status": "pass",
+        "observed": "450.00",
+        "calculated": "450.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items[2].amount",
+        "status": "pass",
+        "observed": "350.00",
+        "calculated": "350.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items_sum",
+        "status": "pass",
+        "observed": "2400.00",
+        "calculated": "2400.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "grand_total",
+        "status": "pass",
+        "observed": "2832.00",
+        "calculated": "2832.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      }
+    ],
+    "issues": [],
+    "tolerance": "0.01",
+    "passed_checks": 5,
+    "failed_checks": 0,
+    "skipped_checks": 0
+  }
+}

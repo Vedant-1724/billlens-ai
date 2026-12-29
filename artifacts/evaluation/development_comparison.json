@@ -1,0 +1,46 @@
+{
+  "development_results": {
+    "helium-recovery-v1": {
+      "model": "gemini-helium",
+      "prompt_version": "billlens-extraction-v1",
+      "prompt_base_sha256": "93282f6c889df56f6cfa77ffd186265177cf24396c08a186985c21a533154484",
+      "benchmark_sha256": "d3973c040bd687417593b05108e0930bb2a24e88ebc952c716c52941306d86cc",
+      "attempted_cases": 10,
+      "valid_responses": 8,
+      "extraction_failures": 2,
+      "overall_field_accuracy_pct": 60.0,
+      "valid_response_fields_correct": 30,
+      "valid_response_fields_total": 37,
+      "valid_response_accuracy_pct": 81.08
+    },
+    "refined-v2": {
+      "model": "gemini-helium",
+      "prompt_version": "billlens-extraction-v2",
+      "prompt_base_sha256": "f410e6480bc65fe1b32f51715551186e642eb34ad12d12d892cc6e2f15077032",
+      "benchmark_sha256": "d3973c040bd687417593b05108e0930bb2a24e88ebc952c716c52941306d86cc",
+      "attempted_cases": 10,
+      "valid_responses": 6,
+      "extraction_failures": 4,
+      "overall_field_accuracy_pct": 66.0,
+      "valid_response_fields_correct": 33,
+      "valid_response_fields_total": 34,
+      "valid_response_accuracy_pct": 97.06
+    }
+  },
+  "matched_comparison": {
+    "matched_images": 4,
+    "total_fields": 21,
+    "v1_correct": 17,
+    "v2_correct": 21,
+    "v1_accuracy_pct": 80.95,
+    "v2_accuracy_pct": 100.0
+  },
+  "selected_prompt": "billlens-extraction-v2",
+  "selection_reason": "Better field accuracy on matched development images.",
+  "limitations": [
+    "Small development benchmark.",
+    "Provider failures affected both runs.",
+    "Free-text answer review remains pending."
+  ],
+  "heldout_evaluation": "pending"
+}

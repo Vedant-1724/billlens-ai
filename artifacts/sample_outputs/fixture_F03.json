@@ -1,0 +1,124 @@
+{
+  "case_id": "fixture_F03",
+  "status": "schema_valid",
+  "question": "Is the printed grand total consistent with the subtotal and tax? Explain any difference.",
+  "extraction": {
+    "document_type": "invoice",
+    "merchant_name": "Aurora Demo Consulting",
+    "document_date": "2026-12-05",
+    "invoice_number": "DEMO-INV-003",
+    "receipt_number": null,
+    "currency": "EUR",
+    "net_total": "1500.00",
+    "tax_total": "270.00",
+    "discount_total": null,
+    "fee_total": null,
+    "rounding_adjustment": null,
+    "grand_total": "1790.00",
+    "tax_included": false,
+    "line_items": [
+      {
+        "description": "Consultation sessions",
+        "quantity": "3",
+        "unit_price": "250.00",
+        "amount": "750.00"
+      },
+      {
+        "description": "Research services",
+        "quantity": "2",
+        "unit_price": "375.00",
+        "amount": "750.00"
+      }
+    ],
+    "answer": "No. The printed grand total of 1790.00 EUR is not consistent with the subtotal and tax. The line items correctly sum to the subtotal of 1500.00 EUR (750.00 + 750.00), and the 18% tax is accurately calculated as 270.00 EUR (1500.00 x 0.18). Adding the subtotal and tax gives 1770.00 EUR, which is 20.00 EUR less than the printed grand total of 1790.00 EUR. No additional fees, adjustments, or rounding entries are printed to explain this 20.00 EUR difference.",
+    "answer_status": "answered",
+    "answer_evidence": [
+      "Currency: EUR",
+      "Consultation sessions 3 250.00 750.00",
+      "Research services 2 375.00 750.00",
+      "Subtotal 1500.00",
+      "Tax (18%) 270.00",
+      "GRAND TOTAL 1790.00"
+    ],
+    "uncertainties": [
+      {
+        "field": "grand_total",
+        "reason": "conflicting",
+        "detail": "Printed grand total (1790.00) conflicts with subtotal (1500.00) plus tax (270.00), which equals 1770.00; there is an unexplained difference of 20.00 EUR."
+      }
+    ]
+  },
+  "metadata": {
+    "timestamp": "2026-12-29T14:19:49.206107+00:00",
+    "model": "gemini-helium",
+    "prompt_version": "billlens-extraction-v2",
+    "prompt_sha256": "19d360e44e8e59639e41fe53ce604897d6937fffd5bb67a15b96f44d3c3be688",
+    "schema_sha256": "2ac7b1dedc2a6af4bffe1bca20ac362c28a351b629f4082748513519af978b9f",
+    "source_sha256": "ea113142c0591bee8310b0dea7dae458a4aea67f81d398fe2a1a1f59bf151824",
+    "processed_sha256": "ea113142c0591bee8310b0dea7dae458a4aea67f81d398fe2a1a1f59bf151824",
+    "image_width": 1200,
+    "image_height": 1600,
+    "image_encoding": "png_lossless",
+    "mime_type": "image/png",
+    "processed_size_bytes": 70942,
+    "attempts": 1,
+    "duration_seconds": 13.127,
+    "schema_validation": "passed"
+  },
+  "validation": {
+    "status": "review_required",
+    "requires_review": true,
+    "checks": [
+      {
+        "check_id": "line_items[0].amount",
+        "status": "pass",
+        "observed": "750.00",
+        "calculated": "750.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items[1].amount",
+        "status": "pass",
+        "observed": "750.00",
+        "calculated": "750.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "line_items_sum",
+        "status": "pass",
+        "observed": "1500.00",
+        "calculated": "1500.00",
+        "difference": "0.00",
+        "detail": "Values agree within tolerance."
+      },
+      {
+        "check_id": "grand_total",
+        "status": "fail",
+        "observed": "1790.00",
+        "calculated": "1770.00",
+        "difference": "20.00",
+        "detail": "Printed total differs from subtotal plus tax and rounding. Review for missing adjustments or document errors."
+      }
+    ],
+    "issues": [
+      {
+        "code": "MODEL_UNCERTAINTY",
+        "field": "grand_total",
+        "severity": "warning",
+        "message": "conflicting: Printed grand total (1790.00) conflicts with subtotal (1500.00) plus tax (270.00), which equals 1770.00; there is an unexplained difference of 20.00 EUR."
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "field": "grand_total",
+        "severity": "error",
+        "message": "Printed total differs from subtotal plus tax and rounding. Review for missing adjustments or document errors."
+      }
+    ],
+    "tolerance": "0.01",
+    "passed_checks": 3,
+    "failed_checks": 1,
+    "skipped_checks": 0
+  }
+}
